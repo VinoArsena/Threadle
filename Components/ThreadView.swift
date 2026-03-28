@@ -7,44 +7,6 @@
 
 import SwiftUI
 
-// MARK: - ThreadShape (Custom Shape)
-struct ThreadShape: Shape {
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-
-        let width  = rect.width
-        let height = rect.height
-        let centerX = width / 2
-
-        // --- Key measurements ---
-        // The thread is extremely thin — only about 8% of its container width.
-        // Its container will be made narrow by the parent view anyway,
-        // but this internal thinness ensures it looks like thread, not a stick.
-        let halfBodyWidth = width * 0.04       // Very thin body
-        let halfTipWidth  = width * 0.01       // Even thinner at the very tip
-
-        // --- Key Y positions ---
-        let tipY    = rect.minY                // The top tip of the thread
-        let bodyY   = height * 0.04            // Where the body width begins
-        let bottomY = rect.maxY                // The bottom end (blunt/cut end)
-
-        // --- Draw the thread outline ---
-        // It tapers to a near-point at the top and is a flat cut at the bottom.
-
-        path.move(to: CGPoint(x: centerX, y: tipY))                    // Tip (very top)
-        path.addLine(to: CGPoint(x: centerX + halfTipWidth, y: tipY))  // Tiny width at tip
-        path.addLine(to: CGPoint(x: centerX + halfBodyWidth, y: bodyY))// Widens quickly
-        path.addLine(to: CGPoint(x: centerX + halfBodyWidth, y: bottomY)) // Down right side
-        path.addLine(to: CGPoint(x: centerX - halfBodyWidth, y: bottomY)) // Flat bottom
-        path.addLine(to: CGPoint(x: centerX - halfBodyWidth, y: bodyY))   // Up left side
-        path.addLine(to: CGPoint(x: centerX - halfTipWidth, y: tipY))     // Narrow at top
-        path.closeSubpath()
-
-        return path
-    }
-}
-
 // MARK: - ThreadView
 
 struct ThreadView: View {
@@ -58,35 +20,12 @@ struct ThreadView: View {
             let threadLength = geometry.size.width * 0.35
             let threadThickness = threadLength * 0.12
 
-            ZStack {
-                ThreadShape()
-                    .fill(
-                        LinearGradient(
-                            gradient: Gradient(colors: [
-                                isThreaded
-                                    ? Color.green.opacity(0.9)
-                                    : Color(red: 0.85, green: 0.72, blue: 0.45), // Thread color
-                                isThreaded
-                                    ? Color.green
-                                    : Color(red: 0.70, green: 0.55, blue: 0.28)  // Darker edge
-                            ]),
-                            startPoint: .leading,   // Light comes from left
-                            endPoint: .trailing     // Darker on the right = round appearance
-                        )
-                    )
-                    .frame(width: threadThickness, height: threadLength)
-
-                // A very faint highlight line down the center of the thread.
-                // This simulates a specular highlight (the bright line on a cylinder).
-                // It's just a thin rectangle overlaid on top.
-                Rectangle()
-                    .fill(Color.white.opacity(0.3))
-                    .frame(width: threadThickness * 0.15, height: threadLength * 0.85)
-                    .offset(y: threadLength * 0.05)  // Slight downward nudge from center
-            }
-            // Rotate the vertical thread shape to be horizontal,
-            // then add the wobble on top of that base rotation.
-            .rotationEffect(Angle.degrees(90 + Double(wobbleAmount)))
+            Image("thread")
+                .resizable()
+                .renderingMode(.original)
+                .scaledToFit()
+                .frame(width: threadLength, height: threadThickness)
+                .rotationEffect(Angle.degrees(Double(wobbleAmount)))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .offset(y: offset)
             .animation(.interactiveSpring(response: 0.15, dampingFraction: 0.8),
