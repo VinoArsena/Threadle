@@ -1,15 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "thread.png",
+      "filename" : "threadiocn1.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "threadico1n2.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
+      "filename" : "threadicon3.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

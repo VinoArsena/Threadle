@@ -1,38 +1,50 @@
-//
-//  ThreadView.swift
-//  Threadle
-//
-//  Created by Vino Arsena Loanda on 26/03/26.
-//
-
 import SwiftUI
-
-// MARK: - ThreadView
 
 struct ThreadView: View {
     @Binding var offset: CGFloat
     @Binding var isThreaded: Bool
+    let allowsWobble: Bool
+    let showsHelperLine: Bool
+    let extraRightExtension: CGFloat
 
     @State private var wobbleAmount: CGFloat = 0
 
     var body: some View {
         GeometryReader { geometry in
-            let threadLength = geometry.size.width * 0.35
-            let threadThickness = threadLength * 0.12
+            let threadThickness = geometry.size.width * 0.05
 
-            Image("thread")
-                .resizable()
-                .renderingMode(.original)
-                .scaledToFit()
-                .frame(width: threadLength, height: threadThickness)
-                .rotationEffect(Angle.degrees(Double(wobbleAmount)))
+            ZStack {
+                if showsHelperLine {
+                    Path { path in
+                        let y = geometry.size.height / 2
+                        path.move(to: CGPoint(x: -geometry.size.width, y: y))
+                        path.addLine(to: CGPoint(x: geometry.size.width * 2, y: y))
+                    }
+                    .stroke(
+                        Color.white.opacity(0.25),
+                        style: StrokeStyle(lineWidth: 1, dash: [6, 6])
+                    )
+                }
+
+                Path { path in
+                    let y = geometry.size.height / 2
+                    path.move(to: CGPoint(x: geometry.size.width / 2, y: y))
+                    path.addLine(to: CGPoint(x: geometry.size.width + extraRightExtension, y: y))
+                }
+                .stroke(Color.red, lineWidth: max(2, threadThickness * 0.12))
+                .rotationEffect(Angle.degrees(allowsWobble ? Double(wobbleAmount) : 0))
+                .background(
+                    GeometryReader { proxy in
+                        Color.clear
+                            .preference(
+                                key: ThreadLineGlobalYKey.self,
+                                value: proxy.frame(in: .global).midY
+                            )
+                    }
+                )
+            }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .offset(y: offset)
-            .animation(.interactiveSpring(response: 0.15, dampingFraction: 0.8),
-                       value: offset)
-            // Watch for changes to isThreaded.
-            // When it becomes true, trigger the wobble animation.
-            // .onChange fires a closure every time the watched value changes.
             .onChange(of: isThreaded) { _, newValue in
                 if newValue {
                     triggerWobble()
@@ -66,8 +78,16 @@ struct ThreadView: View {
     }
 }
 
+struct ThreadLineGlobalYKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
+    }
+}
+
+
 #Preview {
-    ThreadView(offset: .constant(0), isThreaded: .constant(false))
+    ThreadView(offset: .constant(0), isThreaded: .constant(false), allowsWobble: true, showsHelperLine: true, extraRightExtension: 0)
         .frame(width: 400, height: 60)
         .background(Color.black)
 }

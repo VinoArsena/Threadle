@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		B8ABE58B2F7816D6007C8BBD /* wrongsfx.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B8ABE58A2F7816D6007C8BBD /* wrongsfx.mp3 */; };
+		B8ABE58D2F78186D007C8BBD /* correct.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B8ABE58C2F78186D007C8BBD /* correct.mp3 */; };
+		B8F440D42F7CB3E600C49475 /* woosh.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B8F440D32F7CB3E600C49475 /* woosh.mp3 */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		B8621AF72F7529B700ACB79F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +33,9 @@
 		B8621AE72F7529B700ACB79F /* Threadle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Threadle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B8621AF62F7529B700ACB79F /* ThreadleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ThreadleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B8621B002F7529B700ACB79F /* ThreadleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ThreadleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B8ABE58A2F7816D6007C8BBD /* wrongsfx.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = wrongsfx.mp3; sourceTree = "<group>"; };
+		B8ABE58C2F78186D007C8BBD /* correct.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = correct.mp3; sourceTree = "<group>"; };
+		B8F440D32F7CB3E600C49475 /* woosh.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = woosh.mp3; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -45,14 +54,14 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
-		B8621B262F752AAD00ACB79F /* Managers */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Managers;
-			sourceTree = "<group>";
-		};
 		B8621B2A2F752AD000ACB79F /* ViewModels */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		B8ABE5872F780EB4007C8BBD /* Extras */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Extras;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -85,8 +94,8 @@
 		B8621ADE2F7529B700ACB79F = {
 			isa = PBXGroup;
 			children = (
+				B8ABE5892F780EE6007C8BBD /* Utilities */,
 				B8621B2A2F752AD000ACB79F /* ViewModels */,
-				B8621B262F752AAD00ACB79F /* Managers */,
 				B8621B182F7529F500ACB79F /* Components */,
 				B8621B172F7529EF00ACB79F /* Views */,
 				B8621B162F7529E800ACB79F /* App */,
@@ -99,9 +108,20 @@
 			children = (
 				B8621AE72F7529B700ACB79F /* Threadle.app */,
 				B8621AF62F7529B700ACB79F /* ThreadleTests.xctest */,
+				B8ABE5872F780EB4007C8BBD /* Extras */,
 				B8621B002F7529B700ACB79F /* ThreadleUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		B8ABE5892F780EE6007C8BBD /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B8ABE58A2F7816D6007C8BBD /* wrongsfx.mp3 */,
+				B8ABE58C2F78186D007C8BBD /* correct.mp3 */,
+				B8F440D32F7CB3E600C49475 /* woosh.mp3 */,
+			);
+			path = Utilities;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -123,8 +143,8 @@
 				B8621B162F7529E800ACB79F /* App */,
 				B8621B172F7529EF00ACB79F /* Views */,
 				B8621B182F7529F500ACB79F /* Components */,
-				B8621B262F752AAD00ACB79F /* Managers */,
 				B8621B2A2F752AD000ACB79F /* ViewModels */,
+				B8ABE5872F780EB4007C8BBD /* Extras */,
 			);
 			name = Threadle;
 			packageProductDependencies = (
@@ -222,6 +242,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B8ABE58B2F7816D6007C8BBD /* wrongsfx.mp3 in Resources */,
+				B8ABE58D2F78186D007C8BBD /* correct.mp3 in Resources */,
+				B8F440D42F7CB3E600C49475 /* woosh.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

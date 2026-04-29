@@ -1,28 +1,13 @@
-//
-//  HUDView.swift
-//  Threadle
-//
-//  Created by Vino Arsena Loanda on 26/03/26.
-//
-
 import SwiftUI
-
-// MARK: - GameButtonView (Reusable Button Component)
 
 struct GameButtonView: View {
     let label: String
     let systemImage: String
-
-    // This is a closure — a block of code passed in as a parameter.
-    // The HUD doesn't decide what happens. The caller does.
-    // "() -> Void" means: a function that takes no parameters and returns nothing.
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            // HStack lays out children horizontally (side by side).
             HStack(spacing: 6) {
-                // Image(systemName:) loads an icon from SF Symbols by name.
                 Image(systemName: systemImage)
                     .font(.system(size: 14, weight: .semibold))
 
@@ -32,7 +17,6 @@ struct GameButtonView: View {
             .foregroundColor(.white)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
-            // A capsule background — a rectangle with fully rounded ends.
             // .ultraThinMaterial is a frosted glass effect from Apple's Material system.
             // It's semi-transparent and adapts to light/dark backgrounds automatically.
             .background(
@@ -112,7 +96,6 @@ struct HUDView: View {
     // These closures are the actions for each button.
     // HUDView calls them but doesn't define them — the caller (GameView) does.
     // This is the callback pattern: "tell me what to do, I'll do it when the time comes."
-    let onExit: () -> Void
     let onRestart: () -> Void
 
     var body: some View {
@@ -121,26 +104,14 @@ struct HUDView: View {
         // We use it to split the HUD into: top bar, middle (game area), bottom area.
         VStack {
 
-            // --- TOP BAR: Exit button (top-left) ---
-            HStack {
-                GameButtonView(
-                    label: "Exit",
-                    systemImage: "xmark",
-                    action: onExit
-                )
-
-                // Spacer() pushes all content to the edges.
-                // Without it, HStack centers everything.
-                // With it, Exit goes far left and empty space fills the right.
-                Spacer()
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 60)  // Extra top padding to clear the iPhone status bar / notch
+            // --- TOP SPACER: Keep layout consistent without Exit button ---
+            Spacer()
+                .frame(height: 60)
 
             // --- MIDDLE: Score display (centered) ---
             HStack {
                 Spacer()
-                LevelView(level: level, showFinalAttempt: level >= 3)
+                LevelView(level: level, showFinalAttempt: level >= 5)
                 Spacer()
             }
             .padding(.top, 12)
@@ -180,7 +151,6 @@ struct HUDView: View {
 
         HUDView(
             level: 3,
-            onExit:    { print("Exit tapped") },
             onRestart: { print("Restart tapped") }
         )
     }
